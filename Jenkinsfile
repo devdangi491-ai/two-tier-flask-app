@@ -8,6 +8,11 @@ pipeline{
                git url: "https://github.com/devdangi491-ai/two-tier-flask-app.git", branch: "master"
             } 
         }
+        stage("Trivy File System Scan"){
+            steps{
+                sh "trivy fs . -o results.json"
+            }
+        }
         stage("Build"){
             steps{
                 sh "docker build --no-cache -t two-tier-flask-app ."

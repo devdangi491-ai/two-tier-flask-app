@@ -44,6 +44,26 @@ pipeline{
             }
         }
     }
+post{
+     success{
+         emailext(
+             subject:"Build Suceesful",
+             body: "Good News: Your build was suceesfu",
+              to: 'dsdangi68@gmail.com'
+          )
+     }
+     failure{
+        emailext(
+             subject: "Build Faild",
+             body: "Bad News: Your build Failed",
+             to: 'sdangi68@gmail.com'
+            )
+     }
+        
 }
+
+
+ 
+
 
 
